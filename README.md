@@ -275,7 +275,7 @@ Any real-world evaluation would require appropriate approvals, safeguards and qu
 Clone the repository and open its root directory:
 
 ```bash
-git clone <YOUR-GITHUB-REPOSITORY-URL>
+git clone <GITHUB-REPOSITORY-URL>
 cd Motherly
 ```
 
@@ -388,6 +388,22 @@ The benchmark results should be interpreted using the evaluation qualifications 
 - [`AGENTS.md`](./AGENTS.md) — project development and clinical-safety constraints.
 
 ---
+## Attribution & Acknowledgements
+
+MOTHERLY was developed with assistance from AI coding tools,
+including Google Antigravity and ChatGPT.
+
+The project uses open-source libraries and frameworks,
+and references maternal healthcare guidance from WHO
+and India's MoHFW/NHM.
+
+All 30 benchmark scenarios are manually labelled synthetic
+scenarios created for this project. No real patient records
+or external clinical datasets were used.
+
+For complete attribution of AI tools, models, clinical
+references, datasets, third-party libraries and their
+licences, see [docs/ATTRIBUTION.md](./docs/ATTRIBUTION.md).
 
 **MOTHERLY — From First Signs to Timely Care**
 
