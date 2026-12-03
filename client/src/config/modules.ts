@@ -177,7 +177,7 @@ export const MOTHERLY_MODULES: ModuleConfig[] = [
     name: 'Research Lab',
     shortLabel: 'Research Lab',
     phase: 7,
-    status: 'planned',
+    status: 'active',
     icon: FlaskConical,
     description:
       'Synthetic maternal danger-sign benchmark comparing keyword baseline, AI extraction, and combined MOTHERLY pipeline across 60+ labelled scenarios.',

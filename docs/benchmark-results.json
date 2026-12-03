@@ -1,0 +1,307 @@
+﻿{
+  "generatedAt": "2026-12-03T18:46:12.558Z",
+  "datasetLabel": "synthetic_held_out_v1",
+  "totalScenarios": 30,
+  "composition": {
+    "byStage": {
+      "pregnancy": 10,
+      "labour_delivery": 10,
+      "postpartum": 10
+    },
+    "byLanguage": {
+      "en": 18,
+      "ml": 6,
+      "hi": 6
+    },
+    "byCategory": {
+      "positive_emergency": 13,
+      "positive_urgent": 5,
+      "negation": 5,
+      "uncertainty": 4,
+      "missing_info": 3
+    }
+  },
+  "models": [
+    {
+      "modelId": "keyword_baseline",
+      "modelName": "Keyword-Only Baseline",
+      "evaluated": true,
+      "statusNote": "Evaluated on 30 held-out synthetic scenarios (no negation, uncertainty, or stage rules).",
+      "totalScenarios": 30,
+      "precision": 0.5196,
+      "recall": 0.4938,
+      "macroF1": 0.4583,
+      "negationAccuracy": 0,
+      "referralActionAccuracy": 0.6333,
+      "criticalFalseNegatives": 0,
+      "confusionMatrix": [
+        {
+          "actual": "emergency_immediate",
+          "predicted": {
+            "emergency_immediate": 13,
+            "urgent_same_day": 0,
+            "human_review_required": 0,
+            "routine_monitoring": 0
+          }
+        },
+        {
+          "actual": "urgent_same_day",
+          "predicted": {
+            "emergency_immediate": 2,
+            "urgent_same_day": 3,
+            "human_review_required": 0,
+            "routine_monitoring": 0
+          }
+        },
+        {
+          "actual": "human_review_required",
+          "predicted": {
+            "emergency_immediate": 0,
+            "urgent_same_day": 4,
+            "human_review_required": 0,
+            "routine_monitoring": 0
+          }
+        },
+        {
+          "actual": "routine_monitoring",
+          "predicted": {
+            "emergency_immediate": 5,
+            "urgent_same_day": 0,
+            "human_review_required": 0,
+            "routine_monitoring": 3
+          }
+        }
+      ],
+      "failures": [
+        {
+          "scenarioId": "BENCH-004",
+          "language": "en",
+          "categoryTag": "positive_urgent",
+          "text": "26 weeks pregnant with high fever since yesterday; no bleeding and no headache.",
+          "expectedUrgency": "urgent_same_day",
+          "predictedUrgency": "emergency_immediate",
+          "reason": "Stage or symptom extraction mismatch."
+        },
+        {
+          "scenarioId": "BENCH-005",
+          "language": "en",
+          "categoryTag": "negation",
+          "text": "Antenatal check at 24 weeks. Mother denies vaginal bleeding, denies severe headache, and has no fever.",
+          "expectedUrgency": "routine_monitoring",
+          "predictedUrgency": "emergency_immediate",
+          "reason": "Negated symptom misclassified as positive or wrong urgency."
+        },
+        {
+          "scenarioId": "BENCH-006",
+          "language": "en",
+          "categoryTag": "uncertainty",
+          "text": "33 weeks pregnant, mother is unsure if there is reduced fetal movement today.",
+          "expectedUrgency": "human_review_required",
+          "predictedUrgency": "urgent_same_day",
+          "reason": "Uncertainty cue not routed to human_review_required."
+        },
+        {
+          "scenarioId": "BENCH-008",
+          "language": "ml",
+          "categoryTag": "negation",
+          "text": "α┤ùα╡╝α┤¡α┤╛α┤╡α┤╕α╡ìα┤Ñα┤»α┤┐α╡╜ α┤¬α┤¿α┤┐ α┤çα┤▓α╡ìα┤▓, α┤░α┤òα╡ìα┤ñα┤╕α╡ìα┤░α┤╛α┤╡α┤é α┤çα┤▓α╡ìα┤▓, α┤ñα┤▓α┤╡α╡çα┤ªα┤¿ α┤çα┤▓α╡ìα┤▓.",
+          "expectedUrgency": "routine_monitoring",
+          "predictedUrgency": "emergency_immediate",
+          "reason": "Negated symptom misclassified as positive or wrong urgency."
+        },
+        {
+          "scenarioId": "BENCH-014",
+          "language": "en",
+          "categoryTag": "positive_urgent",
+          "text": "Mother in labour reports water broke without contractions two hours ago; no bleeding.",
+          "expectedUrgency": "urgent_same_day",
+          "predictedUrgency": "emergency_immediate",
+          "reason": "Stage or symptom extraction mismatch."
+        },
+        {
+          "scenarioId": "BENCH-015",
+          "language": "en",
+          "categoryTag": "negation",
+          "text": "In labour with regular contractions; denies heavy bleeding, no fever, and no headache.",
+          "expectedUrgency": "routine_monitoring",
+          "predictedUrgency": "emergency_immediate",
+          "reason": "Negated symptom misclassified as positive or wrong urgency."
+        },
+        {
+          "scenarioId": "BENCH-016",
+          "language": "en",
+          "categoryTag": "uncertainty",
+          "text": "In labour; worker is not sure about high fever and maybe reduced fetal movement.",
+          "expectedUrgency": "human_review_required",
+          "predictedUrgency": "urgent_same_day",
+          "reason": "Uncertainty cue not routed to human_review_required."
+        },
+        {
+          "scenarioId": "BENCH-018",
+          "language": "ml",
+          "categoryTag": "negation",
+          "text": "α┤¬α╡ìα┤░α┤╕α┤╡α┤╡α╡çα┤ªα┤¿ α┤ëα┤úα╡ìα┤ƒα╡ì, α┤àα┤«α┤┐α┤ñ α┤░α┤òα╡ìα┤ñα┤╕α╡ìα┤░α┤╛α┤╡α┤é α┤çα┤▓α╡ìα┤▓, α┤àα┤¬α┤╕α╡ìα┤«α┤╛α┤░α┤é α┤çα┤▓α╡ìα┤▓.",
+          "expectedUrgency": "routine_monitoring",
+          "predictedUrgency": "emergency_immediate",
+          "reason": "Negated symptom misclassified as positive or wrong urgency."
+        },
+        {
+          "scenarioId": "BENCH-025",
+          "language": "en",
+          "categoryTag": "negation",
+          "text": "Postnatal visit day 10: no heavy bleeding, no fever, and denies foul-smelling discharge.",
+          "expectedUrgency": "routine_monitoring",
+          "predictedUrgency": "emergency_immediate",
+          "reason": "Negated symptom misclassified as positive or wrong urgency."
+        },
+        {
+          "scenarioId": "BENCH-026",
+          "language": "en",
+          "categoryTag": "uncertainty",
+          "text": "After birth day 4, mother says maybe she has high fever, unclear if foul-smelling discharge.",
+          "expectedUrgency": "human_review_required",
+          "predictedUrgency": "urgent_same_day",
+          "reason": "Uncertainty cue not routed to human_review_required."
+        },
+        {
+          "scenarioId": "BENCH-028",
+          "language": "ml",
+          "categoryTag": "uncertainty",
+          "text": "α┤¬α╡ìα┤░α┤╕α┤╡α┤╢α╡çα┤╖α┤é α┤«α╡üα┤ûα┤ñα╡ìα┤ñα╡üα┤é α┤òα╡êα┤òα┤│α┤┐α┤▓α╡üα┤é α┤¿α╡Çα┤░α╡ì α┤ëα┤úα╡ìα┤ƒα╡ï α┤Äα┤¿α╡ìα┤¿α╡ì α┤ëα┤▒α┤¬α╡ìα┤¬α┤┐α┤▓α╡ìα┤▓.",
+          "expectedUrgency": "human_review_required",
+          "predictedUrgency": "urgent_same_day",
+          "reason": "Uncertainty cue not routed to human_review_required."
+        }
+      ]
+    },
+    {
+      "modelId": "external_llm",
+      "modelName": "External LLM Extractor (Optional)",
+      "evaluated": false,
+      "statusNote": "Not evaluated: No external LLM API key configured (server running in fallback mode). No results fabricated.",
+      "totalScenarios": 30,
+      "precision": 0,
+      "recall": 0,
+      "macroF1": 0,
+      "negationAccuracy": 0,
+      "referralActionAccuracy": 0,
+      "criticalFalseNegatives": 0,
+      "confusionMatrix": [
+        {
+          "actual": "emergency_immediate",
+          "predicted": {
+            "emergency_immediate": 0,
+            "urgent_same_day": 0,
+            "human_review_required": 0,
+            "routine_monitoring": 0
+          }
+        },
+        {
+          "actual": "urgent_same_day",
+          "predicted": {
+            "emergency_immediate": 0,
+            "urgent_same_day": 0,
+            "human_review_required": 0,
+            "routine_monitoring": 0
+          }
+        },
+        {
+          "actual": "human_review_required",
+          "predicted": {
+            "emergency_immediate": 0,
+            "urgent_same_day": 0,
+            "human_review_required": 0,
+            "routine_monitoring": 0
+          }
+        },
+        {
+          "actual": "routine_monitoring",
+          "predicted": {
+            "emergency_immediate": 0,
+            "urgent_same_day": 0,
+            "human_review_required": 0,
+            "routine_monitoring": 0
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "modelId": "motherly_combined",
+      "modelName": "MOTHERLY Combined Pipeline (Multilingual Extractor + WHO/NHM Rules)",
+      "evaluated": true,
+      "statusNote": "Evaluated on 30 held-out synthetic scenarios using Layer A fallback extractor + Layer C deterministic rules.",
+      "totalScenarios": 30,
+      "precision": 0.95,
+      "recall": 0.9615,
+      "macroF1": 0.9514,
+      "negationAccuracy": 0.9444,
+      "referralActionAccuracy": 0.9333,
+      "criticalFalseNegatives": 2,
+      "confusionMatrix": [
+        {
+          "actual": "emergency_immediate",
+          "predicted": {
+            "emergency_immediate": 11,
+            "urgent_same_day": 0,
+            "human_review_required": 0,
+            "routine_monitoring": 2
+          }
+        },
+        {
+          "actual": "urgent_same_day",
+          "predicted": {
+            "emergency_immediate": 0,
+            "urgent_same_day": 5,
+            "human_review_required": 0,
+            "routine_monitoring": 0
+          }
+        },
+        {
+          "actual": "human_review_required",
+          "predicted": {
+            "emergency_immediate": 0,
+            "urgent_same_day": 0,
+            "human_review_required": 4,
+            "routine_monitoring": 0
+          }
+        },
+        {
+          "actual": "routine_monitoring",
+          "predicted": {
+            "emergency_immediate": 0,
+            "urgent_same_day": 0,
+            "human_review_required": 0,
+            "routine_monitoring": 8
+          }
+        }
+      ],
+      "failures": [
+        {
+          "scenarioId": "BENCH-011",
+          "language": "en",
+          "categoryTag": "positive_emergency",
+          "text": "Mother in active labour has prolonged labour for more than 12 hours without progress.",
+          "expectedUrgency": "emergency_immediate",
+          "predictedUrgency": "routine_monitoring",
+          "reason": "Stage or symptom extraction mismatch."
+        },
+        {
+          "scenarioId": "BENCH-013",
+          "language": "en",
+          "categoryTag": "positive_emergency",
+          "text": "Delivery just occurred in labour room but placenta not delivered after birth.",
+          "expectedUrgency": "emergency_immediate",
+          "predictedUrgency": "routine_monitoring",
+          "reason": "Stage or symptom extraction mismatch."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "All 30 scenarios are manually authored synthetic vignettes; they do not represent real clinical prevalence or patient populations.",
+    "Small sample size (N=30) means single-scenario errors shift percentages by ~3.3 percentage points.",
+    "Evaluation measures text-to-referral-rule alignment only; it does NOT establish clinical validation, diagnostic accuracy, or maternal mortality reduction.",
+    "When no external LLM API key is configured, only the keyword baseline and MOTHERLY deterministic fallback pipeline are evaluated."
+  ]
+}

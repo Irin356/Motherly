@@ -1,5 +1,6 @@
 import {
   AiExtractionResultSchema,
+  BenchmarkReportSchema,
   ClinicalAssessmentRecordSchema,
   DashboardResponseSchema,
   FollowUpRecordSchema,
@@ -9,6 +10,7 @@ import {
   ReferralRecordSchema,
   type AdvanceReferralInput,
   type AiExtractionResult,
+  type BenchmarkReport,
   type ClinicalAssessmentRecord,
   type CompleteFollowUpInput,
   type CreateFollowUpInput,
@@ -206,4 +208,9 @@ export async function completeFollowUpApi(
     }
   );
   return FollowUpRecordSchema.parse(raw);
+}
+
+export async function getBenchmarkReportApi(): Promise<BenchmarkReport> {
+  const raw = await fetchJson<unknown>('/api/research/benchmark');
+  return BenchmarkReportSchema.parse(raw);
 }

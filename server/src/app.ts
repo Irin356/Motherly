@@ -11,6 +11,7 @@ import { createDashboardRouter } from './routes/dashboard.js';
 import { createFollowUpsRouter } from './routes/followups.js';
 import { createHealthRouter } from './routes/health.js';
 import { createReferralsRouter } from './routes/referrals.js';
+import { createResearchRouter } from './routes/research.js';
 import type { IStorageContainer } from './storage/interfaces.js';
 import {
   SqliteClinicalAssessmentRepository,
@@ -50,6 +51,7 @@ export function createApp(config: AppConfig, storage: IStorageContainer): Expres
   app.use('/api/ai', createAiRouter(config));
   app.use('/api/referrals', createReferralsRouter(storage));
   app.use('/api/followups', createFollowUpsRouter(storage));
+  app.use('/api/research', createResearchRouter(config));
 
   app.use('/api/*', notFoundHandler);
   app.use(errorHandler);

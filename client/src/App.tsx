@@ -10,6 +10,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
 import { ReferralPage } from './pages/ReferralPage';
 import { RegistrationPage } from './pages/RegistrationPage';
+import { ResearchLabPage } from './pages/ResearchLabPage';
 import { VoiceCarePage } from './pages/VoiceCarePage';
 
 export function App() {
@@ -50,6 +51,7 @@ export function App() {
           <Route path="/relay" element={<ReferralPage />} />
           <Route path="/guardian" element={<ReferralPage />} />
           <Route path="/continuity" element={<ContinuityPage />} />
+          <Route path="/research" element={<ResearchLabPage />} />
           {plannedModules.map((mod) => (
             <Route
               key={mod.id}

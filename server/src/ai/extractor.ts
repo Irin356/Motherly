@@ -290,15 +290,22 @@ function runFallbackExtraction(input: ExtractSymptomsInput): AiExtractionResult 
         continue;
       }
       const hit = sp.patterns.find((rx) => rx.test(clause));
-      if (!hit) continue;
+if (!hit) continue;
 
-      let polarity: SymptomPolarity = 'present';
-      if (hasUncertainty) {
-        polarity = 'uncertain';
-        uncertaintyFlags.push(`Uncertain report for ${labelMap.get(sp.code) ?? sp.code}`);
-      } else if (hasNegation) {
-        polarity = 'denied';
-      }
+// "Water broke without contractions" confirms water breaking.
+// The word "without" describes the absence of contractions,
+// not the absence of water breaking.
+const positiveWaterBreakPhrase =
+  sp.code === 'water_broke_no_contractions' &&
+  /\bwater\s+broke\s+without\s+contractions\b/i.test(clause);
+
+let polarity: SymptomPolarity = 'present';
+if (hasUncertainty) {
+  polarity = 'uncertain';
+  uncertaintyFlags.push(`Uncertain report for ${labelMap.get(sp.code) ?? sp.code}`);
+} else if (hasNegation && !positiveWaterBreakPhrase) {
+  polarity = 'denied';
+}
 
       // Preserve 'present' or 'uncertain' over 'denied' if multiple clauses mention same symptom
       const existing = extractedByCode.get(sp.code);

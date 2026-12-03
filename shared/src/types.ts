@@ -445,3 +445,70 @@ export const CompleteFollowUpInputSchema = z.object({
   linkedAssessmentId: z.string().optional(),
 });
 export type CompleteFollowUpInput = z.infer<typeof CompleteFollowUpInputSchema>;
+
+// ================= RESEARCH LAB BENCHMARK =================
+
+export const BenchmarkScenarioSchema = z.object({
+  scenarioId: z.string(),
+  language: z.enum(['en', 'ml', 'hi']),
+  maternalStage: MaternalStageSchema,
+  text: z.string(),
+  expectedSymptoms: z.array(SymptomEntrySchema),
+  expectedUrgency: UrgencyLevelSchema,
+  categoryTag: z.enum([
+    'positive_emergency',
+    'positive_urgent',
+    'negation',
+    'uncertainty',
+    'missing_info',
+  ]),
+});
+export type BenchmarkScenario = z.infer<typeof BenchmarkScenarioSchema>;
+
+export const ConfusionMatrixRowSchema = z.object({
+  actual: UrgencyLevelSchema,
+  predicted: z.record(UrgencyLevelSchema, z.number().int().nonnegative()),
+});
+export type ConfusionMatrixRow = z.infer<typeof ConfusionMatrixRowSchema>;
+
+export const BenchmarkFailureExampleSchema = z.object({
+  scenarioId: z.string(),
+  language: z.enum(['en', 'ml', 'hi']),
+  categoryTag: z.string(),
+  text: z.string(),
+  expectedUrgency: UrgencyLevelSchema,
+  predictedUrgency: UrgencyLevelSchema,
+  reason: z.string(),
+});
+export type BenchmarkFailureExample = z.infer<typeof BenchmarkFailureExampleSchema>;
+
+export const ModelEvaluationResultSchema = z.object({
+  modelId: z.enum(['keyword_baseline', 'external_llm', 'motherly_combined']),
+  modelName: z.string(),
+  evaluated: z.boolean(),
+  statusNote: z.string(),
+  totalScenarios: z.number().int().nonnegative(),
+  precision: z.number().min(0).max(1),
+  recall: z.number().min(0).max(1),
+  macroF1: z.number().min(0).max(1),
+  negationAccuracy: z.number().min(0).max(1),
+  referralActionAccuracy: z.number().min(0).max(1),
+  criticalFalseNegatives: z.number().int().nonnegative(),
+  confusionMatrix: z.array(ConfusionMatrixRowSchema),
+  failures: z.array(BenchmarkFailureExampleSchema),
+});
+export type ModelEvaluationResult = z.infer<typeof ModelEvaluationResultSchema>;
+
+export const BenchmarkReportSchema = z.object({
+  generatedAt: z.string(),
+  datasetLabel: z.literal('synthetic_held_out_v1'),
+  totalScenarios: z.number().int().positive(),
+  composition: z.object({
+    byStage: z.record(z.string(), z.number().int().nonnegative()),
+    byLanguage: z.record(z.string(), z.number().int().nonnegative()),
+    byCategory: z.record(z.string(), z.number().int().nonnegative()),
+  }),
+  models: z.array(ModelEvaluationResultSchema),
+  limitations: z.array(z.string()),
+});
+export type BenchmarkReport = z.infer<typeof BenchmarkReportSchema>;
