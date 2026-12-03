@@ -501,7 +501,10 @@ export type ModelEvaluationResult = z.infer<typeof ModelEvaluationResultSchema>;
 
 export const BenchmarkReportSchema = z.object({
   generatedAt: z.string(),
-  datasetLabel: z.literal('synthetic_held_out_v1'),
+  datasetLabel: z.enum([
+  'synthetic_held_out_v1',
+  'synthetic_regression_v1',
+]),
   totalScenarios: z.number().int().positive(),
   composition: z.object({
     byStage: z.record(z.string(), z.number().int().nonnegative()),

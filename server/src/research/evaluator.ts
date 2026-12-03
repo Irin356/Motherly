@@ -262,7 +262,7 @@ export async function runBenchmarkEvaluation(
   const baselineResult = computeMetrics(
     'keyword_baseline',
     'Keyword-Only Baseline',
-    'Evaluated on 30 held-out synthetic scenarios (no negation, uncertainty, or stage rules).',
+    'Evaluated on 30 synthetic regression scenarios. The keyword-only baseline does not model negation, uncertainty, or stage-aware rules.',
     scenarios,
     baselinePreds
   );
@@ -315,14 +315,14 @@ export async function runBenchmarkEvaluation(
   const combinedResult = computeMetrics(
     'motherly_combined',
     'MOTHERLY Combined Pipeline (Multilingual Extractor + WHO/NHM Rules)',
-    'Evaluated on 30 held-out synthetic scenarios using Layer A fallback extractor + Layer C deterministic rules.',
+    'Evaluated on 30 synthetic regressionscenarios using Layer A fallback extractor + Layer C deterministic rules.',
     scenarios,
     combinedPreds
   );
 
   return BenchmarkReportSchema.parse({
     generatedAt: new Date().toISOString(),
-    datasetLabel: 'synthetic_held_out_v1',
+    datasetLabel: 'synthetic_regression_v1',
     totalScenarios: scenarios.length,
     composition: {
       byStage,

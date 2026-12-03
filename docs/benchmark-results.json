@@ -1,6 +1,6 @@
 ﻿{
-  "generatedAt": "2026-12-03T19:01:09.938Z",
-  "datasetLabel": "synthetic_held_out_v1",
+  "generatedAt": "2026-12-03T19:15:21.191Z",
+  "datasetLabel": "synthetic_regression_v1",
   "totalScenarios": 30,
   "composition": {
     "byStage": {
@@ -26,7 +26,7 @@
       "modelId": "keyword_baseline",
       "modelName": "Keyword-Only Baseline",
       "evaluated": true,
-      "statusNote": "Evaluated on 30 held-out synthetic scenarios (no negation, uncertainty, or stage rules).",
+      "statusNote": "Evaluated on 30 synthetic regression scenarios. The keyword-only baseline does not model negation, uncertainty, or stage-aware rules.",
       "totalScenarios": 30,
       "precision": 0.5196,
       "recall": 0.4938,
@@ -230,7 +230,7 @@
       "modelId": "motherly_combined",
       "modelName": "MOTHERLY Combined Pipeline (Multilingual Extractor + WHO/NHM Rules)",
       "evaluated": true,
-      "statusNote": "Evaluated on 30 held-out synthetic scenarios using Layer A fallback extractor + Layer C deterministic rules.",
+      "statusNote": "Evaluated on 30 synthetic regressionscenarios using Layer A fallback extractor + Layer C deterministic rules.",
       "totalScenarios": 30,
       "precision": 1,
       "recall": 1,
