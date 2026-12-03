@@ -295,15 +295,19 @@ if (!hit) continue;
 // "Water broke without contractions" confirms water breaking.
 // The word "without" describes the absence of contractions,
 // not the absence of water breaking.
-const positiveWaterBreakPhrase =
-  sp.code === 'water_broke_no_contractions' &&
-  /\bwater\s+broke\s+without\s+contractions\b/i.test(clause);
+const positiveClinicalPhrase =
+  (sp.code === 'water_broke_no_contractions' &&
+    /\bwater\s+broke\s+without\s+contractions\b/i.test(clause)) ||
+  (sp.code === 'prolonged_labour' &&
+    /\bprolonged\s+labou?r\b.*\b(?:without|no)\s+progress\b/i.test(clause)) ||
+  (sp.code === 'retained_placenta' &&
+    /\bplacenta\s+not\s+delivered\b/i.test(clause));
 
 let polarity: SymptomPolarity = 'present';
 if (hasUncertainty) {
   polarity = 'uncertain';
   uncertaintyFlags.push(`Uncertain report for ${labelMap.get(sp.code) ?? sp.code}`);
-} else if (hasNegation && !positiveWaterBreakPhrase) {
+} else if (hasNegation && !positiveClinicalPhrase) {
   polarity = 'denied';
 }
 
