@@ -222,7 +222,7 @@ MOTHERLY is a hackathon prototype with important limitations:
 
 1. **Regression benchmark:** The same scenarios were used during iterative development, so the reported performance is not independent test performance.
 2. **Limited multilingual coverage:** Eighteen English, six Malayalam and six Hindi scenarios cannot represent all regional expressions, dialects or communication patterns.
-3. **External AI evaluation unavailable:** The reported benchmark used the deterministic fallback extractor. External Gemini/OpenAI performance was not measured.
+3. **External AI evaluation unavailable:** The reported benchmark used the deterministic fallback extractor.
 4. **Prototype storage:** SQLite is used for local demonstration and is not a substitute for a production healthcare infrastructure.
 5. **Clinical protocol limitations:** Rule coverage and source applicability require continuing review by qualified maternal healthcare professionals and relevant local authorities.
 
