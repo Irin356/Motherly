@@ -2,7 +2,7 @@
 
 **An AI-assisted maternal danger-sign identification and referral-coordination prototype.**
 
-> **Hackathon Prototype Notice:** MOTHERLY is an early-stage clinical workflow and referral-coordination prototype developed for hackathon evaluation. It is not a clinically validated medical device. It uses synthetic maternal scenarios for demonstration and evaluation. It does not diagnose diseases, prescribe medication, or declare a mother "100% safe". It must not replace qualified healthcare professionals or established emergency-care pathways.
+ **Hackathon Prototype Notice:** MOTHERLY is an early-stage clinical workflow and referral-coordination prototype developed for hackathon evaluation. It is not a clinically validated medical device. It uses synthetic maternal scenarios for demonstration and evaluation. It does not diagnose diseases, prescribe medication, or declare a mother "100% safe". It must not replace qualified healthcare professionals or established emergency-care pathways.
 
 ## 1. The Problem
 
