@@ -49,7 +49,6 @@ A configurable AI extractor structures the submitted maternal narrative into:
 
 A deterministic multilingual fallback extractor is available when an external AI provider is not configured.
 
-The extraction layer does not assign clinical urgency, diagnose conditions or prescribe medication.
 
 ### Layer B — Human healthcare-worker confirmation
 
@@ -72,7 +71,6 @@ The engine produces an urgency category:
 
 Positive emergency rules take priority. Uncertain symptoms and unclear maternal stages can require human review. AI confidence does not override deterministic emergency rules.
 
-The engine does not diagnose or prescribe treatment.
 
 ### Referral and continuity workflow
 
@@ -204,7 +202,6 @@ The complete machine-readable results are available in [`docs/benchmark-results.
 - **Receiving healthcare facilities:** May receive clearer referral summaries and status information.
 - **Caregivers:** May benefit from improved visibility into postnatal follow-up workflows.
 
-These are intended benefits, not demonstrated clinical outcomes.
 
 ### Who could be harmed?
 
@@ -232,7 +229,6 @@ MOTHERLY is a hackathon prototype with important limitations:
 7. **Prototype storage:** SQLite is used for local demonstration and is not a substitute for a production healthcare infrastructure.
 8. **Clinical protocol limitations:** Rule coverage and source applicability require continuing review by qualified maternal healthcare professionals and relevant local authorities.
 
-MOTHERLY must not be used to independently determine clinical care or delay emergency assessment.
 
 ## 8. What We Would Do With Another Month
 
