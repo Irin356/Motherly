@@ -220,14 +220,11 @@ These design choices reduce certain workflow risks but do not eliminate them. Cl
 
 MOTHERLY is a hackathon prototype with important limitations:
 
-1. **Synthetic evaluation data:** The benchmark contains only 30 manually authored scenarios and does not represent actual patient populations or clinical prevalence.
-2. **No clinical validation:** No prospective study, clinician-led external validation or real-world deployment evaluation has been completed.
-3. **Regression benchmark:** The same scenarios were used during iterative development, so the reported performance is not independent test performance.
-4. **Limited multilingual coverage:** Eighteen English, six Malayalam and six Hindi scenarios cannot represent all regional expressions, dialects or communication patterns.
-5. **External AI evaluation unavailable:** The reported benchmark used the deterministic fallback extractor. External Gemini/OpenAI performance was not measured.
-6. **Simulated integrations:** Facility acknowledgement and transport coordination are demonstrations rather than live integrations.
-7. **Prototype storage:** SQLite is used for local demonstration and is not a substitute for a production healthcare infrastructure.
-8. **Clinical protocol limitations:** Rule coverage and source applicability require continuing review by qualified maternal healthcare professionals and relevant local authorities.
+1. **Regression benchmark:** The same scenarios were used during iterative development, so the reported performance is not independent test performance.
+2. **Limited multilingual coverage:** Eighteen English, six Malayalam and six Hindi scenarios cannot represent all regional expressions, dialects or communication patterns.
+3. **External AI evaluation unavailable:** The reported benchmark used the deterministic fallback extractor. External Gemini/OpenAI performance was not measured.
+4. **Prototype storage:** SQLite is used for local demonstration and is not a substitute for a production healthcare infrastructure.
+5. **Clinical protocol limitations:** Rule coverage and source applicability require continuing review by qualified maternal healthcare professionals and relevant local authorities.
 
 
 ## 8. What We Would Do With Another Month
